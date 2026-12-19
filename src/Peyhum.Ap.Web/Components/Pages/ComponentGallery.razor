@@ -1,0 +1,145 @@
+@page "/components"
+
+<PageTitle>Components · AP invoices</PageTitle>
+
+<PageHeader Title="Components" Description="The UI kit this app is built from: Razor components and Tailwind CSS, no third-party component library. Copy any of them into your own app (MIT).">
+    <Actions><Button Variant="ButtonVariant.Link" Href="https://lucide.dev/icons" target="_blank">Icons by Lucide (ISC)</Button></Actions>
+</PageHeader>
+
+<div class="space-y-6">
+    <Card Title="Button" Subtitle="Variants, sizes, icons and states">
+        <div class="flex flex-wrap items-center gap-3">
+            <Button Variant="ButtonVariant.Primary">Primary</Button>
+            <Button>Secondary</Button>
+            <Button Variant="ButtonVariant.Ghost">Ghost</Button>
+            <Button Variant="ButtonVariant.Danger" Icon="x">Danger</Button>
+            <Button Variant="ButtonVariant.Link">Link</Button>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+            <Button Size="ButtonSize.Small" Icon="check">Small</Button>
+            <Button Icon="upload">Medium</Button>
+            <Button Size="ButtonSize.Large" Icon="sparkles" Variant="ButtonVariant.Primary">Large</Button>
+            <Button Icon="settings" IconOnly Label="Settings" />
+            <Button Loading Variant="ButtonVariant.Primary">Saving</Button>
+            <Button Disabled>Disabled</Button>
+        </div>
+        <Snippet Code="@("<Button Variant=\"ButtonVariant.Primary\" Icon=\"upload\" OnClick=\"Save\">Save</Button>")" />
+    </Card>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+        <Card Title="Badge" Subtitle="Status in colour and words">
+            <div class="flex flex-wrap gap-2">
+                <Badge Text="Neutral" />
+                <Badge Text="Accent" Tone="Tone.Accent" />
+                <Badge Text="Auto-approved" Tone="Tone.Good" Icon="circle-check" />
+                <Badge Text="Needs approval" Tone="Tone.Caution" Icon="user-check" />
+                <Badge Text="Blocked" Tone="Tone.Bad" Icon="circle-alert" />
+                <Badge Text="Live" Tone="Tone.Good" Dot />
+            </div>
+            <Snippet Code="@("<Badge Text=\"Blocked\" Tone=\"Tone.Bad\" Icon=\"circle-alert\" />")" />
+        </Card>
+
+        <Card Title="Icon" Subtitle="Lucide icons by name, coloured by text colour">
+            <div class="flex flex-wrap gap-4 text-ink-2">
+                @foreach (var name in new[] { "receipt", "inbox", "upload", "building-2", "clipboard-list", "shield-check", "user-check", "cpu", "search", "settings" })
+                {
+                    <div class="flex w-20 flex-col items-center gap-1.5 text-center"><Icon Name="@name" Class="size-5" /><span class="text-xs text-ink-3">@name</span></div>
+                }
+            </div>
+            <Snippet Code="@("<Icon Name=\"receipt\" Class=\"size-5 text-ink-3\" />")" />
+        </Card>
+    </div>
+
+    <Card Title="Alert">
+        <div class="grid gap-3 lg:grid-cols-2">
+            <Alert Title="Heads up">Neutral information.</Alert>
+            <Alert Tone="Tone.Good" Title="Auto-approved">Clean, matched and under the limit.</Alert>
+            <Alert Tone="Tone.Caution" Title="Needs approval">The price is 4% over the PO.</Alert>
+            <Alert Tone="Tone.Bad" Title="Blocked">The totals don't add up.</Alert>
+        </div>
+        <Snippet Code="@("<Alert Tone=\"Tone.Caution\" Title=\"Needs approval\">The price is 4% over the PO.</Alert>")" />
+    </Card>
+
+    <Card Title="StatTile" Subtitle="KPIs; give Href to make one a link">
+        <div class="grid gap-4 sm:grid-cols-3">
+            <StatTile Label="Needs approval" Value="8" Note="$41,210.55" Icon="user-check" Tone="Tone.Caution" />
+            <StatTile Label="Blocked" Value="8" Note="Errors to fix" Icon="circle-alert" Tone="Tone.Bad" />
+            <StatTile Label="Approved" Value="4" Note="All automatic" Icon="circle-check" Tone="Tone.Good" />
+        </div>
+    </Card>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+        <Card Title="Field" Subtitle="Label, control, hint or error">
+            <div class="space-y-4">
+                <Field Label="Invoice number" For="demo-number" Hint="As printed on the invoice.">
+                    <input id="demo-number" class="@Ui.Input" placeholder="LP-10301" />
+                </Field>
+                <Field Label="Purchase order" For="demo-po" Error="No open PO with that number.">
+                    <input id="demo-po" class="@($"{Ui.Input} border-bad")" value="PO-99999" aria-invalid="true" />
+                </Field>
+                <Field Label="Location" For="demo-location">
+                    <select id="demo-location" class="@Ui.Select">
+                        <option>Toronto - King St</option>
+                        <option>Ottawa - Glebe</option>
+                    </select>
+                </Field>
+            </div>
+        </Card>
+
+        <Card Title="FileDrop" Subtitle="Click or drop; wraps InputFile">
+            <FileDrop Hint="PDF, PNG or JPG" Accept=".pdf,.png,.jpg" />
+        </Card>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+        <Card Title="DescriptionList">
+            <DescriptionList Items="@([("Vendor", "Lakeshore Produce Co."), ("Invoice", "LP-10301"), ("Due date", null), ("Bill to", "Toronto - King St")])" EmptyText="Not on invoice" />
+        </Card>
+
+        <Card Title="Dialog, Spinner and EmptyState">
+            <div class="flex flex-wrap items-center gap-4">
+                <Button OnClick="@(() => _dialog = true)">Open dialog</Button>
+                <Spinner Text="Reading…" />
+            </div>
+            <EmptyState Icon="inbox" Title="No invoices yet" Text="Upload one to get started." />
+        </Card>
+    </div>
+
+    <Card Title="Tabs and DataTable" NoPadding>
+        <div class="px-5 pt-3"><Tabs Items="_tabs" Active="all" /></div>
+        <DataTable Items="_rows" Caption="Example rows">
+            <Header><th scope="col">Vendor</th><th scope="col" class="text-right">Total</th><th scope="col">Status</th></Header>
+            <Row Context="row">
+                <td class="font-medium text-ink">@row.Vendor</td>
+                <td class="text-right tabular-nums">@Display.Money(row.Total)</td>
+                <td><Badge Text="@row.Status" Tone="row.Tone" /></td>
+            </Row>
+        </DataTable>
+    </Card>
+</div>
+
+<Dialog @bind-Open="_dialog" Title="Approve this invoice?">
+    <ChildContent>LP-10301 from Lakeshore Produce Co., $1,697.50.</ChildContent>
+    <Footer>
+        <Button OnClick="@(() => _dialog = false)">Cancel</Button>
+        <Button Variant="ButtonVariant.Primary" OnClick="@(() => _dialog = false)">Approve</Button>
+    </Footer>
+</Dialog>
+
+@code {
+    private bool _dialog;
+
+    private readonly IReadOnlyList<Tabs.TabItem> _tabs =
+    [
+        new("all", "All", "components", 3),
+        new("open", "Open", "components", 2),
+        new("done", "Done", "components", 1),
+    ];
+
+    private readonly (string Vendor, decimal Total, string Status, Tone Tone)[] _rows =
+    [
+        ("Lakeshore Produce Co.", 1697.50m, "Auto-approved", Tone.Good),
+        ("Bluewater Seafood", 6240.00m, "Needs approval", Tone.Caution),
+        ("Northern Linen Services", 412.88m, "Blocked", Tone.Bad),
+    ];
+}

@@ -1,0 +1,58 @@
+@page "/invoices"
+@inject ApService Ap
+@inject NavigationManager Nav
+
+<PageTitle>Invoices · AP invoices</PageTitle>
+
+<PageHeader Title="Invoices" Description="Everything in the AP queue, newest first.">
+    <Actions>
+        <Button Variant="ButtonVariant.Primary" Icon="upload" Href="upload">Upload</Button>
+    </Actions>
+</PageHeader>
+
+<Card NoPadding>
+    <div class="flex flex-wrap items-end justify-between gap-4 px-5 pt-3">
+        <Tabs Items="TabItems" Active="@(Status ?? "all")" AriaLabel="Filter by status" />
+        <div class="relative mb-3 w-full sm:w-64">
+            <Icon Name="search" Class="pointer-events-none absolute left-3 top-2.5 size-4 text-ink-4" />
+            <input type="search" class="@($"{Ui.Input} pl-9")" placeholder="Vendor, invoice or PO" aria-label="Search invoices"
+                   @bind="_query" @bind:event="oninput" />
+        </div>
+    </div>
+    <InvoiceTable Records="Filtered" />
+</Card>
+
+@code {
+    private IReadOnlyList<InvoiceRecord> _all = [];
+    private string _query = "";
+
+    [SupplyParameterFromQuery] public string? Status { get; set; }
+
+    protected override void OnInitialized() => _all = Ap.Store.All();
+
+    private static readonly (string Key, string Label, Func<InvoiceRecord, bool> Filter)[] Filters =
+    [
+        ("all", "All", _ => true),
+        ("open", "Open", r => r.Status == ReviewStatus.Open && r.Result.Decision.Outcome != ApprovalOutcome.AutoApproved),
+        ("approval", "Needs approval", r => r.AwaitingApproval),
+        ("blocked", "Blocked", r => r.Status == ReviewStatus.Open && r.Result.Decision.Outcome == ApprovalOutcome.Blocked),
+        ("approved", "Approved", r => r.Status == ReviewStatus.Approved || (r.Status == ReviewStatus.Open && r.Result.Decision.Outcome == ApprovalOutcome.AutoApproved)),
+        ("rejected", "Rejected", r => r.Status == ReviewStatus.Rejected),
+    ];
+
+    private IReadOnlyList<Tabs.TabItem> TabItems =>
+        Filters.Select(f => new Tabs.TabItem(f.Key, f.Label, f.Key == "all" ? "invoices" : $"invoices?status={f.Key}", _all.Count(f.Filter))).ToList();
+
+    private IEnumerable<InvoiceRecord> Filtered
+    {
+        get
+        {
+            var filter = Filters.FirstOrDefault(f => f.Key == (Status ?? "all")).Filter ?? (_ => true);
+            var q = _query.Trim();
+            return _all.Where(filter).Where(r => q.Length == 0
+                || (r.Result.Vendor?.Name ?? r.Result.Invoice.VendorName).Contains(q, StringComparison.OrdinalIgnoreCase)
+                || r.Result.Invoice.InvoiceNumber.Contains(q, StringComparison.OrdinalIgnoreCase)
+                || (r.Result.Invoice.PurchaseOrderNumber?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false));
+        }
+    }
+}

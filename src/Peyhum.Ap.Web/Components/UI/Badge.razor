@@ -1,0 +1,36 @@
+@* A small status label. The tone colours it; the text says it. *@
+<span class="@CssClass" title="@Title">
+    @if (Dot)
+    {
+        <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+    }
+    @if (Icon is not null)
+    {
+        <Icon Name="@Icon" Class="size-3.5" />
+    }
+    @if (ChildContent is not null) { @ChildContent } else { <span class="truncate">@Text</span> }
+</span>
+
+@code {
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public Tone Tone { get; set; } = Tone.Neutral;
+
+    /// <summary>A leading dot, for live states.</summary>
+    [Parameter] public bool Dot { get; set; }
+
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private string CssClass =>
+        "inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium " +
+        Tone switch
+        {
+            Tone.Accent => "border-accent-line bg-accent-soft text-accent",
+            Tone.Good => "border-good-line bg-good-soft text-good",
+            Tone.Caution => "border-caution-line bg-caution-soft text-caution",
+            Tone.Bad => "border-bad-line bg-bad-soft text-bad",
+            _ => "border-line bg-sunken text-ink-2",
+        } + (Class is null ? "" : " " + Class);
+}

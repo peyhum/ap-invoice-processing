@@ -1,0 +1,17 @@
+@* A loading indicator with a text alternative. *@
+<span role="status" class="@($"inline-flex items-center gap-2 text-ink-3 {Class}")">
+    <Icon Name="loader-circle" Class="size-4 animate-spin" />
+    @if (Text is not null)
+    {
+        <span>@Text</span>
+    }
+    else
+    {
+        <span class="sr-only">Loading</span>
+    }
+</span>
+
+@code {
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public string? Class { get; set; }
+}

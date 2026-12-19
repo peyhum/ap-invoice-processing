@@ -1,0 +1,36 @@
+@* A KPI: label over value over an optional note. Href makes the whole tile a link. *@
+@if (Href is null)
+{
+    <div class="@Classes">@Body</div>
+}
+else
+{
+    <a href="@Href" class="@($"{Classes} transition-colors hover:border-line-strong")">@Body</a>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    [Parameter] public string? Note { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public Tone Tone { get; set; } = Tone.Neutral;
+    [Parameter] public string? Href { get; set; }
+
+    private const string Classes = "block rounded-lg border border-line bg-surface p-4 shadow-xs";
+
+    private RenderFragment Body => __builder =>
+    {
+        <div class="flex items-center justify-between gap-2 text-ink-3">
+            <span class="text-xs font-medium">@Label</span>
+            @if (Icon is not null)
+            {
+                <Icon Name="@Icon" Class="@($"size-4 {Ui.ToneText(Tone)}")" />
+            }
+        </div>
+        <div class="mt-2 text-2xl font-semibold tabular-nums text-ink">@Value</div>
+        @if (Note is not null)
+        {
+            <div class="mt-1 text-xs text-ink-3">@Note</div>
+        }
+    };
+}

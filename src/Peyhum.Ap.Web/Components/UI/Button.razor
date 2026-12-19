@@ -1,0 +1,80 @@
+@* Buttons and button-styled links. Give Href to render a link. Loading disables the button and shows a spinner. *@
+@if (Href is not null && !IsDisabled)
+{
+    <a href="@Href" class="@CssClass" aria-label="@EffectiveAriaLabel" @attributes="AdditionalAttributes">@Content</a>
+}
+else
+{
+    <button type="@TypeAttr" class="@CssClass" disabled="@IsDisabled" aria-busy="@(Loading ? "true" : null)"
+            aria-label="@EffectiveAriaLabel" @onclick="OnClick" @attributes="AdditionalAttributes">@Content</button>
+}
+
+@code {
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Secondary;
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Medium;
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>A Lucide icon name shown before the label.</summary>
+    [Parameter] public string? Icon { get; set; }
+
+    /// <summary>Shows only the icon; Label becomes the accessible name.</summary>
+    [Parameter] public bool IconOnly { get; set; }
+
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public ButtonType Type { get; set; } = ButtonType.Button;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool Loading { get; set; }
+    [Parameter] public bool FullWidth { get; set; }
+    [Parameter] public string? AriaLabel { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool IsDisabled => Disabled || Loading;
+    private string? EffectiveAriaLabel => AriaLabel ?? (IconOnly ? Label : null);
+    private string TypeAttr => Type switch { ButtonType.Submit => "submit", ButtonType.Reset => "reset", _ => "button" };
+
+    private RenderFragment Content => __builder =>
+    {
+        if (Loading)
+        {
+            <Icon Name="loader-circle" Class="size-4 animate-spin" />
+        }
+        else if (Icon is not null)
+        {
+            <Icon Name="@Icon" Class="size-4" />
+        }
+
+        if (!IconOnly)
+        {
+            if (ChildContent is not null) { @ChildContent } else { @Label }
+        }
+    };
+
+    private const string Base =
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium select-none " +
+        "transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+
+    private string VariantClasses => Variant switch
+    {
+        ButtonVariant.Primary => "bg-accent text-white shadow-xs enabled:hover:bg-accent-hover [&[href]]:hover:bg-accent-hover",
+        ButtonVariant.Ghost => "text-ink-3 enabled:hover:bg-sunken enabled:hover:text-ink [&[href]]:hover:bg-sunken",
+        ButtonVariant.Danger => "bg-bad-solid text-white shadow-xs enabled:hover:bg-bad",
+        ButtonVariant.Link => "text-accent underline-offset-4 hover:underline",
+        _ => "border border-line-strong bg-surface text-ink shadow-xs enabled:hover:bg-canvas [&[href]]:hover:bg-canvas",
+    };
+
+    private string SizeClasses => Variant == ButtonVariant.Link ? "text-sm" : (Size, IconOnly) switch
+    {
+        (ButtonSize.Small, false) => "h-8 px-3 text-sm",
+        (ButtonSize.Small, true) => "size-8 text-sm",
+        (ButtonSize.Large, false) => "h-11 px-5 text-base",
+        (ButtonSize.Large, true) => "size-11 text-base",
+        (_, true) => "size-9 text-sm",
+        _ => "h-9 px-4 text-sm",
+    };
+
+    private string CssClass => string.Join(' ',
+        new[] { Base, VariantClasses, SizeClasses, FullWidth ? "w-full" : null, Class }.Where(c => !string.IsNullOrEmpty(c)));
+}

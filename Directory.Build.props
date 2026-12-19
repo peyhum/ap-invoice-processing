@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Authors>Peyhum</Authors>
+    <Company>Peyhum</Company>
+    <Copyright>Copyright (c) 2026 Peyhum</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://peyhum.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/peyhum/ap-invoice-processing</RepositoryUrl>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,17 @@
+{
+  "autoApproveLimit": 2500,
+  "tiers": [
+    {
+      "upTo": 5000,
+      "role": "location-manager"
+    },
+    {
+      "upTo": 25000,
+      "role": "regional-manager"
+    },
+    {
+      "role": "controller"
+    }
+  ],
+  "locationTiers": {}
+}

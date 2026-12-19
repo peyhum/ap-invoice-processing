@@ -1,0 +1,48 @@
+@* A modal dialog. Escape or the backdrop closes it. Footer holds the buttons, main action last. *@
+@if (Open)
+{
+    <div class="fixed inset-0 z-40 flex items-center justify-center bg-ink/40 p-4" @onclick="Close">
+        <div role="dialog" aria-modal="true" aria-labelledby="@_titleId" tabindex="-1" @ref="_panel"
+             class="w-full max-w-md rounded-xl bg-surface shadow-xl" @onclick:stopPropagation="true" @onkeydown="OnKeyDown">
+            <div class="flex items-start justify-between gap-4 px-6 pt-5">
+                <h2 id="@_titleId" class="text-base font-semibold">@Title</h2>
+                <Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" Icon="x" IconOnly Label="Close" OnClick="Close" />
+            </div>
+            <div class="px-6 py-4 text-ink-2">@ChildContent</div>
+            @if (Footer is not null)
+            {
+                <div class="flex justify-end gap-2 rounded-b-xl border-t border-line bg-canvas px-6 py-4">@Footer</div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private readonly string _titleId = $"dialog-{Guid.NewGuid():N}";
+    private ElementReference _panel;
+    private bool _focusPending;
+
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Open) _focusPending = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Open && _focusPending)
+        {
+            _focusPending = false;
+            await _panel.FocusAsync();
+        }
+    }
+
+    private Task Close() => OpenChanged.InvokeAsync(false);
+
+    private Task OnKeyDown(KeyboardEventArgs e) => e.Key == "Escape" ? Close() : Task.CompletedTask;
+}

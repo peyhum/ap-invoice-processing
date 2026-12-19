@@ -1,0 +1,67 @@
+﻿@inherits LayoutComponentBase
+@inject ApService Ap
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:shadow-lg">Skip to content</a>
+
+<div class="flex min-h-screen">
+    <aside class="hidden w-60 shrink-0 flex-col border-r border-line bg-surface lg:flex">
+        <div class="flex h-16 items-center gap-2.5 border-b border-line px-5">
+            <span class="flex size-8 items-center justify-center rounded-lg bg-accent text-xs font-bold text-white">AP</span>
+            <div class="leading-tight">
+                <div class="font-semibold text-ink">AP invoices</div>
+                <div class="text-xs text-ink-3">Open source · MIT</div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1 p-3" aria-label="Main">
+            @foreach (var item in Nav)
+            {
+                <NavLink href="@item.Href" Match="@(item.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)"
+                         class="flex items-center gap-3 rounded-md px-3 py-2 font-medium text-ink-2 transition-colors hover:bg-sunken hover:text-ink"
+                         ActiveClass="!bg-accent-soft !text-accent">
+                    <Icon Name="@item.Icon" Class="size-4.5" />@item.Label
+                </NavLink>
+            }
+        </nav>
+        <div class="border-t border-line p-4 text-xs text-ink-3">
+            <div class="flex items-center gap-2"><Icon Name="cpu" Class="size-3.5" />@Ap.Model.Label</div>
+            <a href="https://peyhum.com" class="mt-2 inline-flex items-center gap-1 hover:text-ink" target="_blank" rel="noopener">
+                Built by Peyhum <Icon Name="external-link" Class="size-3" />
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+        @* Phones and tablets get a top bar instead of the sidebar. *@
+        <header class="flex h-14 items-center gap-1 overflow-x-auto border-b border-line bg-surface px-3 lg:hidden">
+            <span class="mr-2 flex size-7 shrink-0 items-center justify-center rounded-md bg-accent text-[10px] font-bold text-white">AP</span>
+            @foreach (var item in Nav)
+            {
+                <NavLink href="@item.Href" Match="@(item.Href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)"
+                         class="shrink-0 rounded-md px-2.5 py-1.5 text-sm font-medium text-ink-2" ActiveClass="!bg-accent-soft !text-accent">@item.Label</NavLink>
+            }
+        </header>
+
+        <main id="main" class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8">
+            @Body
+        </main>
+    </div>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Something went wrong. <a href="." class="reload font-medium underline">Reload</a>
+    <span class="dismiss float-right cursor-pointer">✕</span>
+</div>
+
+@code {
+    private sealed record NavItem(string Href, string Label, string Icon);
+
+    private static readonly NavItem[] Nav =
+    [
+        new("", "Overview", "layout-grid"),
+        new("invoices", "Invoices", "receipt"),
+        new("upload", "Upload", "upload"),
+        new("vendors", "Vendors", "building-2"),
+        new("purchase-orders", "Purchase orders", "clipboard-list"),
+        new("components", "Components", "sparkles"),
+    ];
+}

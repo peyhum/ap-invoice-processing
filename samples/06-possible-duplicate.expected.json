@@ -1,0 +1,43 @@
+{
+  "invoice": {
+    "vendorName": "Northern Linen Services",
+    "vendorTaxNumber": "845678904RT0001",
+    "invoiceNumber": "NL-5534",
+    "invoiceDate": "2026-12-02",
+    "dueDate": "2027-01-01",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "description": "Table linen rental",
+        "quantity": 110,
+        "unitPrice": 1.85,
+        "amount": 203.50
+      },
+      {
+        "description": "Napkin rental",
+        "quantity": 380,
+        "unitPrice": 0.32,
+        "amount": 121.60
+      },
+      {
+        "description": "Chef coat laundering",
+        "quantity": 14,
+        "unitPrice": 2.75,
+        "amount": 38.50
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 47.27
+      }
+    ],
+    "subtotal": 363.60,
+    "total": 410.87,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "Same total as a recent invoice under a new number: flagged"
+}

@@ -1,0 +1,23 @@
+@* Filter tabs as links, so each tab has its own address and works without JavaScript. *@
+<nav class="flex gap-1 border-b border-line" aria-label="@AriaLabel">
+    @foreach (var tab in Items)
+    {
+        var active = tab.Key == Active;
+        <a href="@tab.Href" aria-current="@(active ? "page" : null)"
+           class="@($"-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors {(active ? "border-accent text-accent" : "border-transparent text-ink-3 hover:text-ink")}")">
+            @tab.Label
+            @if (tab.Count is { } count)
+            {
+                <span class="@($"rounded-full px-1.5 text-xs tabular-nums {(active ? "bg-accent-soft" : "bg-sunken")}")">@count</span>
+            }
+        </a>
+    }
+</nav>
+
+@code {
+    public sealed record TabItem(string Key, string Label, string Href, int? Count = null);
+
+    [Parameter, EditorRequired] public IReadOnlyList<TabItem> Items { get; set; } = [];
+    [Parameter] public string? Active { get; set; }
+    [Parameter] public string AriaLabel { get; set; } = "Filter";
+}

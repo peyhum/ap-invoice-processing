@@ -1,0 +1,25 @@
+@* A form field: label, the control (ChildContent), and a hint or an error under it. *@
+<div class="@Class">
+    <label for="@For" class="mb-1.5 block text-sm font-medium text-ink">@Label</label>
+    @ChildContent
+    @if (Error is not null)
+    {
+        <p class="mt-1.5 flex items-center gap-1.5 text-sm text-bad"><Icon Name="circle-alert" Class="size-4" />@Error</p>
+    }
+    else if (Hint is not null)
+    {
+        <p class="mt-1.5 text-sm text-ink-3">@Hint</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    /// <summary>The id of the control, so clicking the label focuses it.</summary>
+    [Parameter] public string? For { get; set; }
+
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
+}

@@ -1,0 +1,27 @@
+{
+  "invoice": {
+    "vendorName": "Bluewater Seafood Ltd.",
+    "vendorTaxNumber": "823456782RT0001",
+    "invoiceNumber": "BW-000871",
+    "invoiceDate": "2026-12-03",
+    "dueDate": "2027-01-02",
+    "purchaseOrderNumber": "PO-24006",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "BW-SAL",
+        "description": "Atlantic salmon fillet (kg)",
+        "quantity": 30,
+        "unitPrice": 24.90,
+        "amount": 747.00
+      }
+    ],
+    "taxes": [],
+    "subtotal": 747.00,
+    "total": 747.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "autoApproved",
+  "scenario": "Written-out date and zero-padded number: auto-approved"
+}

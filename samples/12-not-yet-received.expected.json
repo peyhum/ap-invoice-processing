@@ -1,0 +1,40 @@
+{
+  "invoice": {
+    "vendorName": "Atlantic Kitchen Supply Ltd.",
+    "vendorTaxNumber": "856789015RT0001",
+    "invoiceNumber": "AKS-77098",
+    "invoiceDate": "2026-12-01",
+    "dueDate": "2026-12-31",
+    "purchaseOrderNumber": "PO-24003",
+    "billToLocation": "Ottawa - Glebe",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "AK-KNF",
+        "description": "Chef knife set, 5 piece",
+        "quantity": 4,
+        "unitPrice": 189.00,
+        "amount": 756.00
+      },
+      {
+        "sku": "AK-PAN",
+        "description": "Half sheet pans, 12-pack",
+        "quantity": 6,
+        "unitPrice": 96.00,
+        "amount": 576.00
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 173.16
+      }
+    ],
+    "subtotal": 1332.00,
+    "total": 1505.16,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "Invoiced for more sheet pans than were received: flagged"
+}

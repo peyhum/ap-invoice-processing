@@ -1,0 +1,18 @@
+@* A Lucide icon by name (see Icons.g.cs). It takes the text colour, so colour it with a text-* class. *@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" class="@($"shrink-0 {Class}")"
+     role="@(Label is null ? null : "img")" aria-label="@Label" aria-hidden="@(Label is null ? "true" : null)">@((MarkupString)Path)</svg>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    /// <summary>Size and colour, e.g. "size-4 text-ink-3".</summary>
+    [Parameter] public string Class { get; set; } = "size-4";
+
+    /// <summary>Set only when the icon means something on its own; otherwise it's hidden from screen readers.</summary>
+    [Parameter] public string? Label { get; set; }
+
+    private string Path => Icons.Paths.TryGetValue(Name, out var path)
+        ? path
+        : throw new ArgumentException($"No icon named '{Name}'. Add it to scripts/icons.mjs and run `npm run icons`.");
+}

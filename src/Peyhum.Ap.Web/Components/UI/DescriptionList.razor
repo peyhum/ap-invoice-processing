@@ -1,0 +1,18 @@
+@* Label and value pairs. Empty values show "Not on invoice" in a quieter colour. *@
+<dl class="@($"grid gap-x-6 gap-y-4 {(Columns == 2 ? "sm:grid-cols-2" : "")}")">
+    @foreach (var (label, value) in Items)
+    {
+        <div class="min-w-0">
+            <dt class="text-xs font-medium text-ink-3">@label</dt>
+            <dd class="@($"mt-0.5 truncate {(string.IsNullOrWhiteSpace(value) ? "text-ink-4" : "text-ink")}")" title="@value">
+                @(string.IsNullOrWhiteSpace(value) ? EmptyText : value)
+            </dd>
+        </div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<(string Label, string? Value)> Items { get; set; } = [];
+    [Parameter] public int Columns { get; set; } = 2;
+    [Parameter] public string EmptyText { get; set; } = "Not set";
+}

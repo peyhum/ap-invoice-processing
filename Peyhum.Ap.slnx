@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Peyhum.Ap.Approval/Peyhum.Ap.Approval.csproj" />
+    <Project Path="src/Peyhum.Ap.Cli/Peyhum.Ap.Cli.csproj" />
+    <Project Path="src/Peyhum.Ap.Core/Peyhum.Ap.Core.csproj" />
+    <Project Path="src/Peyhum.Ap.Extraction/Peyhum.Ap.Extraction.csproj" />
+    <Project Path="src/Peyhum.Ap.Processing/Peyhum.Ap.Processing.csproj" />
+    <Project Path="src/Peyhum.Ap.Validation/Peyhum.Ap.Validation.csproj" />
+    <Project Path="src/Peyhum.Ap.Web/Peyhum.Ap.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Peyhum.Ap.Tests/Peyhum.Ap.Tests.csproj" />
+  </Folder>
+</Solution>

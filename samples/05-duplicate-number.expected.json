@@ -1,0 +1,34 @@
+{
+  "invoice": {
+    "vendorName": "Lakeshore Produce Co.",
+    "vendorTaxNumber": "812345671RT0001",
+    "invoiceNumber": "LP-10233",
+    "invoiceDate": "2026-11-20",
+    "dueDate": "2026-12-20",
+    "purchaseOrderNumber": "PO-24007",
+    "billToLocation": "Ottawa - Glebe",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LP-TOM",
+        "description": "Roma tomatoes, 25 lb case",
+        "quantity": 10,
+        "unitPrice": 42.00,
+        "amount": 420.00
+      },
+      {
+        "sku": "LP-ONI",
+        "description": "Yellow onions, 50 lb bag",
+        "quantity": 6,
+        "unitPrice": 29.75,
+        "amount": 178.50
+      }
+    ],
+    "taxes": [],
+    "subtotal": 598.50,
+    "total": 598.50,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "Invoice number already entered: blocked"
+}

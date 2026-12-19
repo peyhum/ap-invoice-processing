@@ -1,0 +1,28 @@
+@* An inline message: a tone, an optional title and the text. *@
+<div role="@(Tone is Tone.Bad or Tone.Caution ? "alert" : "status")" class="@($"flex gap-3 rounded-lg border p-4 {Colours} {Class}")">
+    <Icon Name="@(Icon ?? Ui.ToneIcon(Tone))" Class="mt-0.5 size-5 shrink-0" />
+    <div class="min-w-0 text-sm">
+        @if (Title is not null)
+        {
+            <p class="font-semibold">@Title</p>
+        }
+        <div class="@(Title is null ? "" : "mt-1") text-ink-2">@ChildContent</div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Tone Tone { get; set; } = Tone.Neutral;
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    private string Colours => Tone switch
+    {
+        Tone.Accent => "border-accent-line bg-accent-soft text-accent",
+        Tone.Good => "border-good-line bg-good-soft text-good",
+        Tone.Caution => "border-caution-line bg-caution-soft text-caution",
+        Tone.Bad => "border-bad-line bg-bad-soft text-bad",
+        _ => "border-line bg-surface text-ink-3",
+    };
+}

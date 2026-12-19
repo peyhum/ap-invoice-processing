@@ -1,0 +1,40 @@
+{
+  "invoice": {
+    "vendorName": "Atlantic Kitchen Supply Ltd.",
+    "vendorTaxNumber": "856789015RT0001",
+    "invoiceNumber": "AKS-77120",
+    "invoiceDate": "2026-12-03",
+    "dueDate": "2027-01-02",
+    "purchaseOrderNumber": "PO-24009",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "AK-TNG",
+        "description": "Tongs 12 in, 6-pack",
+        "quantity": 10,
+        "unitPrice": 27.00,
+        "amount": 290.00
+      },
+      {
+        "sku": "AK-LDL",
+        "description": "Ladles 8 oz, 4-pack",
+        "quantity": 5,
+        "unitPrice": 33.50,
+        "amount": 167.50
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 59.48
+      }
+    ],
+    "subtotal": 457.50,
+    "total": 516.98,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "A line doesn't multiply out: blocked"
+}

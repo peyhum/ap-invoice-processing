@@ -1,0 +1,33 @@
+{
+  "invoice": {
+    "vendorName": "Atlantic Kitchen Supply Ltd.",
+    "vendorTaxNumber": "856789015RT0001",
+    "invoiceNumber": "AKS-77140",
+    "invoiceDate": "2026-12-06",
+    "dueDate": "2027-01-05",
+    "purchaseOrderNumber": "PO-24005",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "AK-BLD",
+        "description": "Commercial blender, 3.5 hp",
+        "quantity": 2,
+        "unitPrice": 1450.00,
+        "amount": 2900.00
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 377.00
+      }
+    ],
+    "subtotal": 2900.00,
+    "total": 3277.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "Clean, but over the auto-approve limit: location manager"
+}

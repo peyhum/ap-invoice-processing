@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1797 >>
+stream
+BT /F2 18 Tf 50 740 Td (Atlantic Kitchen Supply Ltd.) Tj ET
+BT /F1 9 Tf 50 722 Td (33 Akerley Blvd) Tj ET
+BT /F1 9 Tf 50 710 Td (Dartmouth NS  B3B 1J7) Tj ET
+BT /F1 9 Tf 50 698 Td (GST/HST No.: 856789015RT0001) Tj ET
+BT /F2 22 Tf 400 740 Td (INVOICE) Tj ET
+BT /F1 9 Tf 400 716 Td (Invoice No.) Tj ET
+BT /F2 9 Tf 495 716 Td (AKS-77155) Tj ET
+BT /F1 9 Tf 400 703 Td (Invoice date) Tj ET
+BT /F2 9 Tf 495 703 Td (2026-12-10) Tj ET
+BT /F1 9 Tf 400 690 Td (Due date) Tj ET
+BT /F2 9 Tf 495 690 Td (2027-01-09) Tj ET
+BT /F1 9 Tf 400 677 Td (Your PO) Tj ET
+BT /F2 9 Tf 495 677 Td (PO-24008) Tj ET
+BT /F2 9 Tf 50 640 Td (BILL TO) Tj ET
+BT /F1 10 Tf 50 626 Td (Harbourline Restaurant Group) Tj ET
+BT /F1 10 Tf 50 613 Td (Halifax - Waterfront) Tj ET
+BT /F1 10 Tf 50 600 Td (1869 Upper Water St) Tj ET
+BT /F1 10 Tf 50 587 Td (Halifax NS  B3J 1S9) Tj ET
+50 554 m 562 554 l S
+BT /F2 9 Tf 50 540 Td (Item) Tj ET
+BT /F2 9 Tf 120 540 Td (Description) Tj ET
+BT /F2 9 Tf 385.69 540 Td (Qty) Tj ET
+BT /F2 9 Tf 432.3 540 Td (Unit price) Tj ET
+BT /F2 9 Tf 533.38 540 Td (Amount) Tj ET
+50 534 m 562 534 l S
+BT /F1 9 Tf 50 518 Td (AK-CMP) Tj ET
+BT /F1 9 Tf 120 518 Td (Walk-in cooler compressor) Tj ET
+BT /F1 9 Tf 395.23 518 Td (1) Tj ET
+BT /F1 9 Tf 441.84 518 Td (8,400.00) Tj ET
+BT /F1 9 Tf 523.84 518 Td (8,400.00) Tj ET
+330 506 m 562 506 l S
+BT /F1 10 Tf 340 490 Td (Subtotal) Tj ET
+BT /F1 10 Tf 519.6 490 Td (8,400.00) Tj ET
+BT /F1 10 Tf 340 475 Td (HST 14 %) Tj ET
+BT /F1 10 Tf 519.6 475 Td (1,176.00) Tj ET
+BT /F2 11 Tf 340 455 Td (TOTAL DUE \(CAD\)) Tj ET
+BT /F2 11 Tf 515.36 455 Td (9,576.00) Tj ET
+BT /F1 8 Tf 50 90 Td (Terms: Net 30. Please quote the invoice number with your payment.) Tj ET
+BT /F1 7 Tf 50 78 Td (Sample invoice from github.com/peyhum/ap-invoice-processing. All companies are fictional.) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002100 00000 n 
+0000002197 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2299
+%%EOF

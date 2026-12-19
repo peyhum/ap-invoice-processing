@@ -1,0 +1,177 @@
+[
+  {
+    "number": "PO-24001",
+    "vendorId": "V001",
+    "location": "Toronto - King St",
+    "lines": [
+      {
+        "sku": "LP-ROM",
+        "description": "Romaine lettuce, case of 24",
+        "quantityOrdered": 20,
+        "quantityReceived": 20,
+        "unitPrice": 38.50
+      },
+      {
+        "sku": "LP-TOM",
+        "description": "Roma tomatoes, 25 lb case",
+        "quantityOrdered": 15,
+        "quantityReceived": 15,
+        "unitPrice": 42.00
+      },
+      {
+        "sku": "LP-ONI",
+        "description": "Yellow onions, 50 lb bag",
+        "quantityOrdered": 10,
+        "quantityReceived": 10,
+        "unitPrice": 29.75
+      }
+    ]
+  },
+  {
+    "number": "PO-24002",
+    "vendorId": "V002",
+    "location": "Halifax - Waterfront",
+    "lines": [
+      {
+        "sku": "BW-SAL",
+        "description": "Atlantic salmon fillet (kg)",
+        "quantityOrdered": 40,
+        "quantityReceived": 40,
+        "unitPrice": 24.90
+      },
+      {
+        "sku": "BW-SCA",
+        "description": "Digby scallops (kg)",
+        "quantityOrdered": 10,
+        "quantityReceived": 10,
+        "unitPrice": 52.00
+      }
+    ]
+  },
+  {
+    "number": "PO-24003",
+    "vendorId": "V005",
+    "location": "Ottawa - Glebe",
+    "lines": [
+      {
+        "sku": "AK-KNF",
+        "description": "Chef knife set, 5 piece",
+        "quantityOrdered": 4,
+        "quantityReceived": 4,
+        "unitPrice": 189.00
+      },
+      {
+        "sku": "AK-PAN",
+        "description": "Half sheet pans, 12-pack",
+        "quantityOrdered": 6,
+        "quantityReceived": 3,
+        "unitPrice": 96.00
+      }
+    ]
+  },
+  {
+    "number": "PO-24004",
+    "vendorId": "V003",
+    "location": "Montreal - Plateau",
+    "lines": [
+      {
+        "sku": "MR-DEG",
+        "description": "Nettoyant dégraissant 4 L",
+        "quantityOrdered": 12,
+        "quantityReceived": 12,
+        "unitPrice": 21.50
+      },
+      {
+        "sku": "MR-GNT",
+        "description": "Gants nitrile, boîte de 100",
+        "quantityOrdered": 20,
+        "quantityReceived": 20,
+        "unitPrice": 11.75
+      }
+    ]
+  },
+  {
+    "number": "PO-24005",
+    "vendorId": "V005",
+    "location": "Toronto - King St",
+    "lines": [
+      {
+        "sku": "AK-BLD",
+        "description": "Commercial blender, 3.5 hp",
+        "quantityOrdered": 2,
+        "quantityReceived": 2,
+        "unitPrice": 1450.00
+      }
+    ]
+  },
+  {
+    "number": "PO-24006",
+    "vendorId": "V002",
+    "location": "Toronto - King St",
+    "lines": [
+      {
+        "sku": "BW-SAL",
+        "description": "Atlantic salmon fillet (kg)",
+        "quantityOrdered": 30,
+        "quantityReceived": 30,
+        "unitPrice": 24.90
+      }
+    ]
+  },
+  {
+    "number": "PO-24007",
+    "vendorId": "V001",
+    "location": "Ottawa - Glebe",
+    "lines": [
+      {
+        "sku": "LP-TOM",
+        "description": "Roma tomatoes, 25 lb case",
+        "quantityOrdered": 10,
+        "quantityReceived": 10,
+        "unitPrice": 42.00
+      },
+      {
+        "sku": "LP-ONI",
+        "description": "Yellow onions, 50 lb bag",
+        "quantityOrdered": 6,
+        "quantityReceived": 6,
+        "unitPrice": 29.75
+      }
+    ]
+  },
+  {
+    "number": "PO-24008",
+    "vendorId": "V005",
+    "location": "Halifax - Waterfront",
+    "lines": [
+      {
+        "sku": "AK-CMP",
+        "description": "Walk-in cooler compressor",
+        "quantityOrdered": 1,
+        "quantityReceived": 1,
+        "unitPrice": 8400.00
+      }
+    ]
+  },
+  {
+    "number": "PO-24009",
+    "vendorId": "V005",
+    "location": "Toronto - King St",
+    "lines": [
+      {
+        "sku": "AK-TNG",
+        "description": "Tongs 12 in, 6-pack",
+        "quantityOrdered": 10,
+        "quantityReceived": 10,
+        "unitPrice": 27.00
+      },
+      {
+        "sku": "AK-LDL",
+        "description": "Ladles 8 oz, 4-pack",
+        "quantityOrdered": 5,
+        "quantityReceived": 5,
+        "unitPrice": 33.50
+      }
+    ]
+  }
+]

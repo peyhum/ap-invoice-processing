@@ -1,0 +1,26 @@
+{
+  "invoice": {
+    "vendorName": "Bluewater Seafood Ltd.",
+    "vendorTaxNumber": "823456782RT0001",
+    "invoiceNumber": "BW-000884",
+    "invoiceDate": "2026-12-09",
+    "dueDate": "2027-01-08",
+    "billToLocation": "Halifax - Waterfront",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "BW-SCA",
+        "description": "Digby scallops (kg)",
+        "quantity": 8,
+        "unitPrice": 52.00,
+        "amount": 416.00
+      }
+    ],
+    "taxes": [],
+    "subtotal": 416.00,
+    "total": 416.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "Vendor requires a PO and none is quoted: blocked"
+}

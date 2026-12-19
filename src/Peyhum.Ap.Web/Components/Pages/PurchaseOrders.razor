@@ -1,0 +1,39 @@
+@page "/purchase-orders"
+@inject ApService Ap
+
+<PageTitle>Purchase orders · AP invoices</PageTitle>
+
+<PageHeader Title="Purchase orders" Description="Open POs and what's been received against them, for 2-way and 3-way matching." />
+
+<div class="space-y-4">
+    @foreach (var po in Ap.MasterData.PurchaseOrders)
+    {
+        var vendor = Ap.MasterData.Vendors.FirstOrDefault(v => v.Id == po.VendorId);
+        var total = po.Lines.Sum(l => l.QuantityOrdered * l.UnitPrice);
+        var fullyReceived = po.Lines.All(l => l.QuantityReceived >= l.QuantityOrdered);
+        <Card Title="@po.Number" Subtitle="@($"{vendor?.Name ?? po.VendorId} · {po.Location ?? "No location"}")" NoPadding>
+            <Actions>
+                <Badge Text="@(fullyReceived ? "Fully received" : "Partly received")" Tone="@(fullyReceived ? Tone.Good : Tone.Caution)" Dot />
+                <span class="text-sm font-medium tabular-nums text-ink">@Display.Money(total)</span>
+            </Actions>
+            <ChildContent>
+                <DataTable Items="po.Lines" Caption="@($"Lines on {po.Number}")">
+                    <Header>
+                        <th scope="col">Item</th>
+                        <th scope="col" class="text-right">Ordered</th>
+                        <th scope="col" class="text-right">Received</th>
+                        <th scope="col" class="text-right">Unit price</th>
+                        <th scope="col">GL</th>
+                    </Header>
+                    <Row Context="line">
+                        <td><div class="text-ink">@line.Description</div>@if (line.Sku is not null) { <div class="text-xs text-ink-3">@line.Sku</div> }</td>
+                        <td class="text-right tabular-nums">@line.QuantityOrdered.ToString("0.###")</td>
+                        <td class="@($"text-right tabular-nums {(line.QuantityReceived < line.QuantityOrdered ? "text-caution" : "")}")">@line.QuantityReceived.ToString("0.###")</td>
+                        <td class="text-right tabular-nums">@Display.Money(line.UnitPrice)</td>
+                        <td class="text-ink-3">@(line.GlAccount ?? "—")</td>
+                    </Row>
+                </DataTable>
+            </ChildContent>
+        </Card>
+    }
+</div>

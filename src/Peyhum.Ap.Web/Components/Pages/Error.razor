@@ -1,0 +1,19 @@
+@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>Error · AP invoices</PageTitle>
+
+<EmptyState Icon="triangle-alert" Title="Something went wrong" Text="The error was logged. Try again, or go back to the overview.">
+    <Action>
+        <Button Href="" Icon="arrow-left">Back to the overview</Button>
+        @if (RequestId is not null) { <p class="mt-4 text-xs text-ink-4">Request ID: <code>@RequestId</code></p> }
+    </Action>
+</EmptyState>
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+
+    protected override void OnInitialized() => RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

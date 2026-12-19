@@ -1,0 +1,87 @@
+@page "/upload"
+@inject ApService Ap
+@inject ApOptions Options
+@inject NavigationManager Nav
+
+<PageTitle>Upload · AP invoices</PageTitle>
+
+<PageHeader Title="Upload an invoice" Description="A model reads the document, then the checks run and the approval rules decide where it goes." />
+
+<div class="grid gap-6 lg:grid-cols-3">
+    <Card Class="lg:col-span-2">
+        <FileDrop Prompt="Drop an invoice here, or click to choose one" Hint="@($"PDF, PNG, JPG or WebP, up to {Options.MaxUploadMegabytes} MB")"
+                  Accept=".pdf,.png,.jpg,.jpeg,.webp" Disabled="_busy" OnSelected="Selected" />
+
+        @if (_error is not null)
+        {
+            <Alert Tone="Tone.Bad" Title="That didn't work" Class="mt-4">@_error</Alert>
+        }
+
+        <div class="mt-5 flex items-center justify-between gap-4">
+            <p class="text-ink-3">
+                @if (_busy) { <Spinner Text="@($"Reading with {Ap.Model.Label}…")" /> }
+                else { <span>The document goes to the model you set up, and nowhere else.</span> }
+            </p>
+            <Button Variant="ButtonVariant.Primary" Icon="sparkles" Loading="_busy" Disabled="@(_file is null)" OnClick="Process">Read and check</Button>
+        </div>
+    </Card>
+
+    <Card Title="Model">
+        <DescriptionList Columns="1" Items="@([
+            ("Provider", Ap.Model.Provider),
+            ("Model", Ap.Model.Model ?? (Ap.Model.Provider == "claude" ? "claude-opus-5-5 (default)" : null)),
+            ("Endpoint", Ap.Model.Endpoint),
+        ])" />
+        <p class="mt-4 text-sm text-ink-3">
+            Set <code class="text-ink-2">AP_LLM_PROVIDER</code> to claude, openai, openai-compatible or ollama, and
+            <code class="text-ink-2">AP_LLM_MODEL</code>, before starting the app. Claude uses your <code class="text-ink-2">ant auth login</code>
+            sign-in or <code class="text-ink-2">ANTHROPIC_API_KEY</code>.
+        </p>
+    </Card>
+</div>
+
+@code {
+    private IBrowserFile? _file;
+    private bool _busy;
+    private string? _error;
+
+    private void Selected(IBrowserFile file)
+    {
+        _file = file;
+        _error = null;
+    }
+
+    private async Task Process()
+    {
+        if (_file is null) return;
+        _busy = true;
+        _error = null;
+        try
+        {
+            var limit = Options.MaxUploadMegabytes * 1024L * 1024L;
+            if (_file.Size > limit) throw new InvalidOperationException($"That file is over {Options.MaxUploadMegabytes} MB.");
+
+            using var stream = new MemoryStream();
+            await _file.OpenReadStream(limit).CopyToAsync(stream);
+            var record = await Ap.ProcessUploadAsync(_file.Name, stream.ToArray(), CancellationToken.None);
+            Nav.NavigateTo($"invoices/{record.Id}");
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _error = Friendly(ex);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private static string Friendly(Exception ex) => ex switch
+    {
+        Anthropic.Exceptions.AnthropicUnauthorizedException =>
+            "Claude didn't accept the credentials. Run `ant auth login`, or set ANTHROPIC_API_KEY, then restart the app.",
+        System.ClientModel.ClientResultException { Status: 401 } => "The model provider didn't accept the API key.",
+        HttpRequestException http => $"Couldn't reach the model: {http.Message}",
+        _ => ex.Message,
+    };
+}

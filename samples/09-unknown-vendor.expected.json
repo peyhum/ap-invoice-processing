@@ -1,0 +1,33 @@
+{
+  "invoice": {
+    "vendorName": "Prairie Spice Traders",
+    "vendorTaxNumber": "878901237RT0001",
+    "invoiceNumber": "PST-3391",
+    "invoiceDate": "2026-12-07",
+    "dueDate": "2027-01-06",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "PS-PAP",
+        "description": "Smoked paprika, 1 kg",
+        "quantity": 6,
+        "unitPrice": 18.40,
+        "amount": 110.40
+      },
+      {
+        "sku": "PS-CUM",
+        "description": "Ground cumin, 1 kg",
+        "quantity": 4,
+        "unitPrice": 16.25,
+        "amount": 65.00
+      }
+    ],
+    "taxes": [],
+    "subtotal": 175.40,
+    "total": 175.40,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "Vendor not in the vendor master: blocked"
+}

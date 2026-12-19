@@ -1,0 +1,44 @@
+@typeparam TItem
+@* A plain, accessible table. Header holds the <th> cells, Row the <td> cells for one item. RowHref makes each row a link. *@
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse text-left text-sm">
+        @if (Caption is not null)
+        {
+            <caption class="sr-only">@Caption</caption>
+        }
+        <thead class="border-b border-line bg-canvas text-xs font-medium text-ink-3 [&_th]:px-4 [&_th]:py-2.5 [&_th]:font-medium">
+            <tr>@Header</tr>
+        </thead>
+        <tbody class="divide-y divide-line [&_td]:px-4 [&_td]:py-3">
+            @foreach (var item in Items)
+            {
+                var href = RowHref?.Invoke(item);
+                <tr class="@(href is null ? "" : "relative cursor-pointer hover:bg-canvas")" @key="item">
+                    @Row(item)
+                    @if (href is not null)
+                    {
+                        @* A stretched link keeps the row clickable without nesting interactive content. *@
+                        <td class="!p-0"><a href="@href" class="absolute inset-0" aria-label="@RowLabel?.Invoke(item)"></a></td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (!Items.Any())
+    {
+        <div class="px-4 py-10 text-center text-ink-3">@EmptyText</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<TItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment Header { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment<TItem> Row { get; set; } = default!;
+    [Parameter] public Func<TItem, string>? RowHref { get; set; }
+
+    /// <summary>The accessible name of each row link, e.g. "Open invoice LP-10301".</summary>
+    [Parameter] public Func<TItem, string>? RowLabel { get; set; }
+
+    [Parameter] public string? Caption { get; set; }
+    [Parameter] public string EmptyText { get; set; } = "Nothing to show.";
+}

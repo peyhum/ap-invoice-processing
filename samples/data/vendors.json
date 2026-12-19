@@ -1,0 +1,50 @@
+[
+  {
+    "id": "V001",
+    "name": "Lakeshore Produce Co.",
+    "aliases": [],
+    "taxNumber": "812345671RT0001",
+    "requiresPurchaseOrder": true
+  },
+  {
+    "id": "V002",
+    "name": "Bluewater Seafood Ltd.",
+    "aliases": [],
+    "taxNumber": "823456782RT0001",
+    "requiresPurchaseOrder": true
+  },
+  {
+    "id": "V003",
+    "name": "Distributions Mont-Royal Inc.",
+    "aliases": [
+      "Distributions Mont Royal"
+    ],
+    "taxNumber": "834567893RT0001",
+    "qstNumber": "1234567890TQ0001",
+    "requiresPurchaseOrder": false,
+    "defaultGlAccount": "5410"
+  },
+  {
+    "id": "V004",
+    "name": "Northern Linen Services",
+    "aliases": [],
+    "taxNumber": "845678904RT0001",
+    "requiresPurchaseOrder": false,
+    "defaultGlAccount": "6420"
+  },
+  {
+    "id": "V005",
+    "name": "Atlantic Kitchen Supply Ltd.",
+    "aliases": [],
+    "taxNumber": "856789015RT0001",
+    "requiresPurchaseOrder": true
+  },
+  {
+    "id": "V006",
+    "name": "CityWaste Disposal Inc.",
+    "aliases": [],
+    "taxNumber": "867890126RT0001",
+    "requiresPurchaseOrder": false,
+    "defaultGlAccount": "6450"
+  }
+]

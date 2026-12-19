@@ -1,0 +1,34 @@
+{
+  "invoice": {
+    "vendorName": "Bluewater Seafood Ltd.",
+    "vendorTaxNumber": "823456782RT0001",
+    "invoiceNumber": "BW-000862",
+    "invoiceDate": "2026-12-02",
+    "dueDate": "2027-01-01",
+    "purchaseOrderNumber": "PO-24002",
+    "billToLocation": "Halifax - Waterfront",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "BW-SAL",
+        "description": "Atlantic salmon fillet (kg)",
+        "quantity": 40,
+        "unitPrice": 24.90,
+        "amount": 996.00
+      },
+      {
+        "sku": "BW-SCA",
+        "description": "Digby scallops (kg)",
+        "quantity": 10,
+        "unitPrice": 52.00,
+        "amount": 520.00
+      }
+    ],
+    "taxes": [],
+    "subtotal": 1516.00,
+    "total": 1516.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "autoApproved",
+  "scenario": "Clean Nova Scotia invoice: auto-approved"
+}

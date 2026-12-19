@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Peyhum.Ap.Core\Peyhum.Ap.Core.csproj" />
+    <ProjectReference Include="..\..\src\Peyhum.Ap.Validation\Peyhum.Ap.Validation.csproj" />
+    <ProjectReference Include="..\..\src\Peyhum.Ap.Approval\Peyhum.Ap.Approval.csproj" />
+    <ProjectReference Include="..\..\src\Peyhum.Ap.Extraction\Peyhum.Ap.Extraction.csproj" />
+  </ItemGroup>
+
+</Project>

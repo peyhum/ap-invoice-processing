@@ -1,0 +1,52 @@
+{
+  "invoice": {
+    "vendorName": "Distributions Mont-Royal Inc.",
+    "vendorTaxNumber": "834567893RT0001",
+    "vendorQstNumber": "1234567890TQ0001",
+    "invoiceNumber": "F-2026-1187",
+    "invoiceDate": "2026-12-04",
+    "dueDate": "2027-01-03",
+    "billToLocation": "Montreal - Plateau",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "MR-DEG",
+        "description": "Nettoyant dégraissant 4 L",
+        "quantity": 12,
+        "unitPrice": 21.50,
+        "amount": 258.00
+      },
+      {
+        "sku": "MR-GNT",
+        "description": "Gants nitrile, boîte de 100",
+        "quantity": 20,
+        "unitPrice": 11.75,
+        "amount": 235.00
+      },
+      {
+        "sku": "MR-SAC",
+        "description": "Sacs à ordures robustes, paquet de 100",
+        "quantity": 8,
+        "unitPrice": 34.90,
+        "amount": 279.20
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "gst",
+        "ratePercent": 5,
+        "amount": 38.61
+      },
+      {
+        "kind": "qst",
+        "ratePercent": 9.975,
+        "amount": 77.03
+      }
+    ],
+    "subtotal": 772.20,
+    "total": 887.84,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "French invoice with TPS and TVQ, no PO: goes to a person"
+}

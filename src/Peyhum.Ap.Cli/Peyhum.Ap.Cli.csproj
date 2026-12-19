@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Peyhum.Ap.Core\Peyhum.Ap.Core.csproj" />
+    <ProjectReference Include="..\Peyhum.Ap.Extraction\Peyhum.Ap.Extraction.csproj" />
+    <ProjectReference Include="..\Peyhum.Ap.Validation\Peyhum.Ap.Validation.csproj" />
+    <ProjectReference Include="..\Peyhum.Ap.Approval\Peyhum.Ap.Approval.csproj" />
+    <ProjectReference Include="..\Peyhum.Ap.Processing\Peyhum.Ap.Processing.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ap</AssemblyName>
+    <RootNamespace>Peyhum.Ap.Cli</RootNamespace>
+  </PropertyGroup>
+
+</Project>

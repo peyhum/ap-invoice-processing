@@ -1,0 +1,33 @@
+{
+  "invoice": {
+    "vendorName": "Atlantic Kitchen Supply Ltd.",
+    "vendorTaxNumber": "856789015RT0001",
+    "invoiceNumber": "AKS-77155",
+    "invoiceDate": "2026-12-10",
+    "dueDate": "2027-01-09",
+    "purchaseOrderNumber": "PO-24008",
+    "billToLocation": "Halifax - Waterfront",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "AK-CMP",
+        "description": "Walk-in cooler compressor",
+        "quantity": 1,
+        "unitPrice": 8400.00,
+        "amount": 8400.00
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 14,
+        "amount": 1176.00
+      }
+    ],
+    "subtotal": 8400.00,
+    "total": 9576.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "Large equipment invoice: regional manager"
+}

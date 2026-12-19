@@ -1,0 +1,33 @@
+{
+  "invoice": {
+    "vendorName": "Atlantic Kitchen Supply Ltd.",
+    "vendorTaxNumber": "856789015RT0001",
+    "invoiceNumber": "AKS-77160",
+    "invoiceDate": "2026-12-11",
+    "dueDate": "2027-01-10",
+    "purchaseOrderNumber": "PO-24001",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "AK-TNG",
+        "description": "Tongs 12 in, 6-pack",
+        "quantity": 4,
+        "unitPrice": 27.00,
+        "amount": 108.00
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 14.04
+      }
+    ],
+    "subtotal": 108.00,
+    "total": 122.04,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "PO belongs to a different vendor: blocked"
+}

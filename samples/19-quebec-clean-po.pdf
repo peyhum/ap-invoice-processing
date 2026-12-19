@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2222 >>
+stream
+BT /F2 18 Tf 50 740 Td (Distributions Mont-Royal Inc.) Tj ET
+BT /F1 9 Tf 50 722 Td (2250 rue Ontario Est) Tj ET
+BT /F1 9 Tf 50 710 Td (Montréal QC  H2K 1W1) Tj ET
+BT /F1 9 Tf 50 698 Td (N° TPS/TVH : 834567893RT0001) Tj ET
+BT /F1 9 Tf 50 686 Td (N° TVQ : 1234567890TQ0001) Tj ET
+BT /F2 22 Tf 400 740 Td (FACTURE) Tj ET
+BT /F1 9 Tf 400 716 Td (N° de facture) Tj ET
+BT /F2 9 Tf 495 716 Td (F-2026-1203) Tj ET
+BT /F1 9 Tf 400 703 Td (Date) Tj ET
+BT /F2 9 Tf 495 703 Td (11/12/2026) Tj ET
+BT /F1 9 Tf 400 690 Td (Échéance) Tj ET
+BT /F2 9 Tf 495 690 Td (10/01/2027) Tj ET
+BT /F1 9 Tf 400 677 Td (Votre bon de commande) Tj ET
+BT /F2 9 Tf 495 677 Td (PO-24004) Tj ET
+BT /F2 9 Tf 50 640 Td (FACTURER À) Tj ET
+BT /F1 10 Tf 50 626 Td (Harbourline Restaurant Group) Tj ET
+BT /F1 10 Tf 50 613 Td (Montreal - Plateau) Tj ET
+BT /F1 10 Tf 50 600 Td (4120 boul. Saint-Laurent) Tj ET
+BT /F1 10 Tf 50 587 Td (Montréal QC  H2W 1Y8) Tj ET
+50 554 m 562 554 l S
+BT /F2 9 Tf 50 540 Td (Article) Tj ET
+BT /F2 9 Tf 120 540 Td (Description) Tj ET
+BT /F2 9 Tf 385.69 540 Td (Qté) Tj ET
+BT /F2 9 Tf 417.99 540 Td (Prix unitaire) Tj ET
+BT /F2 9 Tf 528.61 540 Td (Montant) Tj ET
+50 534 m 562 534 l S
+BT /F1 9 Tf 50 518 Td (MR-DEG) Tj ET
+BT /F1 9 Tf 120 518 Td (Nettoyant dégraissant 4 L) Tj ET
+BT /F1 9 Tf 390.46 518 Td (12) Tj ET
+BT /F1 9 Tf 446.61 518 Td (21,50 $) Tj ET
+BT /F1 9 Tf 523.84 518 Td (258,00 $) Tj ET
+BT /F1 9 Tf 50 502 Td (MR-GNT) Tj ET
+BT /F1 9 Tf 120 502 Td (Gants nitrile, boîte de 100) Tj ET
+BT /F1 9 Tf 390.46 502 Td (20) Tj ET
+BT /F1 9 Tf 446.61 502 Td (11,75 $) Tj ET
+BT /F1 9 Tf 523.84 502 Td (235,00 $) Tj ET
+330 490 m 562 490 l S
+BT /F1 10 Tf 340 474 Td (Sous-total) Tj ET
+BT /F1 10 Tf 519.6 474 Td (493,00 $) Tj ET
+BT /F1 10 Tf 340 459 Td (TPS 5 %) Tj ET
+BT /F1 10 Tf 524.9 459 Td (24,65 $) Tj ET
+BT /F1 10 Tf 340 444 Td (TVQ 9,975 %) Tj ET
+BT /F1 10 Tf 524.9 444 Td (49,18 $) Tj ET
+BT /F2 11 Tf 340 424 Td (TOTAL À PAYER \(CAD\)) Tj ET
+BT /F2 11 Tf 515.36 424 Td (566,83 $) Tj ET
+BT /F1 8 Tf 50 90 Td (Conditions : net 30 jours. Veuillez indiquer le numéro de facture avec votre paiement.) Tj ET
+BT /F1 7 Tf 50 78 Td (Facture d'exemple de github.com/peyhum/ap-invoice-processing. Toutes les entreprises sont fictives.) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002525 00000 n 
+0000002622 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2724
+%%EOF

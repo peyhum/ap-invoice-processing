@@ -1,0 +1,43 @@
+{
+  "invoice": {
+    "vendorName": "Northern Linen Services",
+    "vendorTaxNumber": "845678904RT0001",
+    "invoiceNumber": "NL-5540",
+    "invoiceDate": "2026-12-09",
+    "dueDate": "2027-01-08",
+    "billToLocation": "Ottawa - Glebe",
+    "currency": "CAD",
+    "lines": [
+      {
+        "description": "Table linen rental",
+        "quantity": 120,
+        "unitPrice": 1.85,
+        "amount": 222.00
+      },
+      {
+        "description": "Napkin rental",
+        "quantity": 400,
+        "unitPrice": 0.32,
+        "amount": 128.00
+      },
+      {
+        "description": "Chef coat laundering",
+        "quantity": 18,
+        "unitPrice": 2.75,
+        "amount": 49.50
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 51.94
+      }
+    ],
+    "subtotal": 399.50,
+    "total": 451.44,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "needsApproval",
+  "scenario": "Linen service with no PO: goes to the location manager"
+}

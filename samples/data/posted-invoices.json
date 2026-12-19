@@ -1,0 +1,20 @@
+[
+  {
+    "vendorId": "V001",
+    "invoiceNumber": "LP-10233",
+    "invoiceDate": "2026-11-20",
+    "total": 598.50
+  },
+  {
+    "vendorId": "V004",
+    "invoiceNumber": "NL-5521",
+    "invoiceDate": "2026-11-28",
+    "total": 410.87
+  },
+  {
+    "vendorId": "V006",
+    "invoiceNumber": "CW-88012",
+    "invoiceDate": "2026-11-15",
+    "total": 265.55
+  }
+]

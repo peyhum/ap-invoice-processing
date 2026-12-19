@@ -1,0 +1,212 @@
+@page "/invoices/{Id}"
+@inject ApService Ap
+
+@if (_record is null)
+{
+    <PageTitle>Not found · AP invoices</PageTitle>
+    <EmptyState Icon="file-text" Title="No such invoice" Text="It may have been uploaded before the app restarted. The sample store keeps invoices in memory.">
+        <Action><Button Href="invoices" Icon="arrow-left">Back to invoices</Button></Action>
+    </EmptyState>
+    return;
+}
+
+@{
+    var r = _record;
+    var inv = r.Result.Invoice;
+    var (label, tone, icon) = Display.Status(r);
+    var decision = r.Result.Decision;
+}
+
+<PageTitle>@inv.InvoiceNumber · AP invoices</PageTitle>
+
+<PageHeader Title="@($"{r.Result.Vendor?.Name ?? inv.VendorName} · {inv.InvoiceNumber}")" BackHref="invoices" BackLabel="Invoices"
+            Description="@($"Received {Display.Date(r.ReceivedAt)} · read by {r.ReadBy}")">
+    <TitleAddon><Badge Text="@label" Tone="tone" Icon="@icon" /></TitleAddon>
+    <Actions>
+        @if (r.Status == ReviewStatus.Open && decision.Outcome != ApprovalOutcome.AutoApproved)
+        {
+            <Button Icon="x" OnClick="@(() => Open(ReviewStatus.Rejected))">Reject</Button>
+            <Button Variant="ButtonVariant.Primary" Icon="check" Disabled="@(decision.Outcome == ApprovalOutcome.Blocked)"
+                    title="@(decision.Outcome == ApprovalOutcome.Blocked ? "Fix the errors first" : null)" OnClick="@(() => Open(ReviewStatus.Approved))">Approve</Button>
+        }
+    </Actions>
+</PageHeader>
+
+<Alert Tone="@DecisionTone(decision.Outcome)" Title="@DecisionTitle(decision)" Class="mb-6">
+    @decision.Reason
+    @if (r.ReviewedAt is { } at)
+    {
+        <div class="mt-2 text-ink-3">@(r.Status == ReviewStatus.Approved ? "Approved" : "Rejected") @Display.Date(at)@(r.ReviewNote is null ? "" : $": “{r.ReviewNote}”")</div>
+    }
+</Alert>
+
+<div class="grid gap-6 xl:grid-cols-5">
+    <div class="space-y-6 xl:col-span-3">
+        <Card Title="Checks" Subtitle="@(r.Result.Findings.Count == 0 ? "Every check passed." : Display.Plural(r.Result.Findings.Count, "finding"))" NoPadding>
+            @if (r.Result.Findings.Count == 0)
+            {
+                <div class="flex items-center gap-2 px-5 py-4 text-good"><Icon Name="shield-check" Class="size-5" />Totals, taxes, vendor, duplicates and PO match all passed.</div>
+            }
+            else
+            {
+                <ul class="divide-y divide-line">
+                    @foreach (var f in r.Result.Findings.OrderByDescending(f => f.Severity))
+                    {
+                        var ft = Display.Tone(f.Severity);
+                        <li class="flex gap-3 px-5 py-3.5">
+                            <Icon Name="@Ui.ToneIcon(ft)" Class="@($"mt-0.5 size-4.5 {Ui.ToneText(ft)}")" />
+                            <div class="min-w-0">
+                                <p class="text-ink">@f.Message</p>
+                                <p class="mt-0.5 text-xs text-ink-3">@Display.Label(f.Severity) · <code>@f.Code</code></p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </Card>
+
+        <Card Title="Invoice" Subtitle="What the model read">
+            <DescriptionList EmptyText="Not on invoice" Items="@([
+                ("Vendor on invoice", inv.VendorName),
+                ("Matched vendor", r.Result.Vendor is { } v ? $"{v.Name} ({v.Id})" : null),
+                ("GST/HST number", inv.VendorTaxNumber),
+                ("QST number", inv.VendorQstNumber),
+                ("Invoice date", Display.Date(inv.InvoiceDate)),
+                ("Due date", inv.DueDate is { } d ? Display.Date(d) : null),
+                ("Purchase order", inv.PurchaseOrderNumber),
+                ("Bill to", inv.BillToLocation),
+            ])" />
+            @if (inv.LowConfidenceFields.Count > 0)
+            {
+                <p class="mt-4 flex items-center gap-2 text-sm text-caution"><Icon Name="triangle-alert" Class="size-4" />The model wasn't sure about: @string.Join(", ", inv.LowConfidenceFields)</p>
+            }
+        </Card>
+
+        <Card Title="Lines" NoPadding>
+            <DataTable Items="inv.Lines" Caption="Invoice lines">
+                <Header>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="text-right">Qty</th>
+                    <th scope="col" class="text-right">Unit price</th>
+                    <th scope="col" class="text-right">Amount</th>
+                </Header>
+                <Row Context="line">
+                    <td>
+                        <div class="text-ink">@line.Description</div>
+                        @if (line.Sku is not null) { <div class="text-xs text-ink-3">@line.Sku</div> }
+                    </td>
+                    <td class="text-right tabular-nums">@line.Quantity.ToString("0.###")</td>
+                    <td class="text-right tabular-nums">@Display.Money(line.UnitPrice, inv.Currency)</td>
+                    <td class="text-right tabular-nums text-ink">@Display.Money(line.Amount, inv.Currency)</td>
+                </Row>
+            </DataTable>
+            <dl class="space-y-1.5 border-t border-line px-5 py-4 text-sm tabular-nums">
+                <div class="flex justify-between"><dt class="text-ink-3">Subtotal</dt><dd>@Display.Money(inv.Subtotal, inv.Currency)</dd></div>
+                @foreach (var tax in inv.Taxes)
+                {
+                    <div class="flex justify-between"><dt class="text-ink-3">@Display.Label(tax.Kind) @tax.RatePercent.ToString("0.###")%</dt><dd>@Display.Money(tax.Amount, inv.Currency)</dd></div>
+                }
+                <div class="flex justify-between border-t border-line pt-2 text-base font-semibold text-ink"><dt>Total</dt><dd>@Display.Money(inv.Total, inv.Currency)</dd></div>
+            </dl>
+        </Card>
+    </div>
+
+    <div class="space-y-6 xl:col-span-2">
+        <Card Title="Document" NoPadding>
+            <Actions><Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" Icon="external-link" Href="@($"documents/{r.Id}")" target="_blank">Open</Button></Actions>
+            <ChildContent>
+                @if (r.MediaType == "application/pdf")
+                {
+                    <iframe src="@($"documents/{r.Id}#view=FitH&toolbar=0")" title="@($"Invoice {inv.InvoiceNumber}")" class="h-[640px] w-full rounded-b-lg bg-sunken"></iframe>
+                }
+                else
+                {
+                    <img src="@($"documents/{r.Id}")" alt="@($"Invoice {inv.InvoiceNumber}")" class="w-full rounded-b-lg" />
+                }
+            </ChildContent>
+        </Card>
+
+        @if (r.Result.PurchaseOrder is { } po)
+        {
+            <Card Title="@($"Purchase order {po.Number}")" Subtitle="@po.Location" NoPadding>
+                <DataTable Items="po.Lines" Caption="Purchase order lines">
+                    <Header>
+                        <th scope="col">Item</th>
+                        <th scope="col" class="text-right">Ordered</th>
+                        <th scope="col" class="text-right">Received</th>
+                        <th scope="col" class="text-right">Price</th>
+                    </Header>
+                    <Row Context="line">
+                        <td class="max-w-44 truncate text-ink" title="@line.Description">@line.Description</td>
+                        <td class="text-right tabular-nums">@line.QuantityOrdered.ToString("0.###")</td>
+                        <td class="text-right tabular-nums">@line.QuantityReceived.ToString("0.###")</td>
+                        <td class="text-right tabular-nums">@Display.Money(line.UnitPrice)</td>
+                    </Row>
+                </DataTable>
+            </Card>
+        }
+    </div>
+</div>
+
+<Dialog @bind-Open="_dialogOpen" Title="@(_pending == ReviewStatus.Approved ? "Approve this invoice?" : "Reject this invoice?")">
+    <ChildContent>
+        <p class="mb-4">@inv.InvoiceNumber from @(r.Result.Vendor?.Name ?? inv.VendorName), @Display.Money(inv.Total, inv.Currency).</p>
+        <Field Label="Note" For="review-note" Hint="@(_pending == ReviewStatus.Rejected ? "Say why, so the vendor can be told." : "Optional.")">
+            <textarea id="review-note" rows="3" class="@($"{Ui.Input} h-auto py-2")" @bind="_note"></textarea>
+        </Field>
+        @if (_error is not null) { <p class="mt-3 text-sm text-bad">@_error</p> }
+    </ChildContent>
+    <Footer>
+        <Button OnClick="@(() => _dialogOpen = false)">Cancel</Button>
+        <Button Variant="@(_pending == ReviewStatus.Approved ? ButtonVariant.Primary : ButtonVariant.Danger)" OnClick="Confirm">
+            @(_pending == ReviewStatus.Approved ? "Approve" : "Reject")
+        </Button>
+    </Footer>
+</Dialog>
+
+@code {
+    private InvoiceRecord? _record;
+    private bool _dialogOpen;
+    private ReviewStatus _pending;
+    private string? _note;
+    private string? _error;
+
+    [Parameter] public string Id { get; set; } = "";
+
+    protected override void OnParametersSet() => _record = Ap.Store.Find(Id);
+
+    private void Open(ReviewStatus status)
+    {
+        _pending = status;
+        _note = null;
+        _error = null;
+        _dialogOpen = true;
+    }
+
+    private void Confirm()
+    {
+        try
+        {
+            _record = Ap.Review(Id, _pending, _note);
+            _dialogOpen = false;
+        }
+        catch (InvalidOperationException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private static Tone DecisionTone(ApprovalOutcome outcome) => outcome switch
+    {
+        ApprovalOutcome.AutoApproved => Tone.Good,
+        ApprovalOutcome.NeedsApproval => Tone.Caution,
+        _ => Tone.Bad,
+    };
+
+    private static string DecisionTitle(ApprovalDecision d) => d.Outcome switch
+    {
+        ApprovalOutcome.AutoApproved => "Auto-approved",
+        ApprovalOutcome.NeedsApproval => $"Needs approval from a {Display.Role(d.ApproverRole).ToLowerInvariant()}",
+        _ => "Blocked: fix the errors before this can be posted",
+    };
+}

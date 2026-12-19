@@ -1,0 +1,27 @@
+@page "/vendors"
+@inject ApService Ap
+
+<PageTitle>Vendors · AP invoices</PageTitle>
+
+<PageHeader Title="Vendors" Description="The vendor master the checks match invoices against. In production this comes from your accounting system." />
+
+<Card NoPadding>
+    <DataTable Items="Ap.MasterData.Vendors" Caption="Vendors">
+        <Header>
+            <th scope="col">Vendor</th>
+            <th scope="col">Also invoices as</th>
+            <th scope="col">GST/HST number</th>
+            <th scope="col">QST number</th>
+            <th scope="col">PO required</th>
+            <th scope="col">Default GL</th>
+        </Header>
+        <Row Context="v">
+            <td><div class="font-medium text-ink">@v.Name</div><div class="text-xs text-ink-3">@v.Id</div></td>
+            <td class="text-ink-3">@(v.Aliases.Count == 0 ? "—" : string.Join(", ", v.Aliases))</td>
+            <td class="whitespace-nowrap font-mono text-xs">@(v.TaxNumber ?? "—")</td>
+            <td class="whitespace-nowrap font-mono text-xs">@(v.QstNumber ?? "—")</td>
+            <td>@if (v.RequiresPurchaseOrder) { <Badge Text="Required" Tone="Tone.Accent" /> } else { <span class="text-ink-4">No</span> }</td>
+            <td class="text-ink-3">@(v.DefaultGlAccount ?? "—")</td>
+        </Row>
+    </DataTable>
+</Card>

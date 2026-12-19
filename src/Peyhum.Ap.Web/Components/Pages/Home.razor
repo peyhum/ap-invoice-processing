@@ -1,0 +1,84 @@
+@page "/"
+@inject ApService Ap
+
+<PageTitle>Overview · AP invoices</PageTitle>
+
+<PageHeader Title="Overview" Description="Invoices read by a model, checked against your vendors and purchase orders, and routed for approval.">
+    <Actions>
+        <Button Variant="ButtonVariant.Primary" Icon="upload" Href="upload">Upload an invoice</Button>
+    </Actions>
+</PageHeader>
+
+@if (_records.Any(r => r.ReadBy == "answer key"))
+{
+    <Alert Tone="Tone.Accent" Icon="sparkles" Title="You're looking at the sample set" Class="mb-6">
+        These @_records.Count(r => r.ReadBy == "answer key") invoices for a fictional restaurant group were loaded from their answer keys,
+        so no model was called. Upload a PDF or photo to see a model read one.
+    </Alert>
+}
+
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <StatTile Label="Needs approval" Value="@Count(r => r.AwaitingApproval).ToString()" Icon="user-check" Tone="Tone.Caution"
+              Note="@Money(r => r.AwaitingApproval)" Href="invoices?status=approval" />
+    <StatTile Label="Blocked" Value="@Count(Blocked).ToString()" Icon="circle-alert" Tone="Tone.Bad"
+              Note="Errors to fix before posting" Href="invoices?status=blocked" />
+    <StatTile Label="Approved" Value="@Count(Approved).ToString()" Icon="circle-check" Tone="Tone.Good"
+              Note="@($"{Count(r => r.Status == ReviewStatus.Open && r.Result.Decision.Outcome == ApprovalOutcome.AutoApproved)} without anyone touching them")" Href="invoices?status=approved" />
+    <StatTile Label="Total in queue" Value="@Money(_ => true)" Icon="receipt" Note="@Display.Plural(_records.Count, "invoice")" Href="invoices" />
+</div>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-3">
+    <Card Title="Waiting on someone" Subtitle="Oldest first" NoPadding Class="xl:col-span-2">
+        <Actions><Button Variant="ButtonVariant.Ghost" Size="ButtonSize.Small" Href="invoices?status=open">See all</Button></Actions>
+        <ChildContent>
+            @{ var waiting = _records.Where(r => r.Status == ReviewStatus.Open && r.Result.Decision.Outcome != ApprovalOutcome.AutoApproved).OrderBy(r => r.ReceivedAt).Take(6).ToList(); }
+            @if (waiting.Count == 0)
+            {
+                <EmptyState Icon="circle-check" Title="Nothing waiting" Text="Every invoice is approved or rejected." />
+            }
+            else
+            {
+                <InvoiceTable Records="waiting" Compact />
+            }
+        </ChildContent>
+    </Card>
+
+    <Card Title="What the checks found" Subtitle="Warnings and errors across the queue">
+        @{ var codes = _records.SelectMany(r => r.Result.Findings).Where(f => f.Severity != Severity.Info).GroupBy(f => f.Code).OrderByDescending(g => g.Count()).Take(8).ToList(); }
+        @if (codes.Count == 0)
+        {
+            <p class="text-ink-3">No warnings or errors yet.</p>
+        }
+        else
+        {
+            <ul class="space-y-3">
+                @foreach (var group in codes)
+                {
+                    var tone = Display.Tone(group.Max(f => f.Severity));
+                    <li class="flex items-center justify-between gap-3">
+                        <span class="flex min-w-0 items-center gap-2">
+                            <Icon Name="@Ui.ToneIcon(tone)" Class="@($"size-4 {Ui.ToneText(tone)}")" />
+                            <code class="truncate text-xs text-ink-2">@group.Key</code>
+                        </span>
+                        <span class="tabular-nums text-ink-3">@group.Count()</span>
+                    </li>
+                }
+            </ul>
+        }
+    </Card>
+</div>
+
+@code {
+    private IReadOnlyList<InvoiceRecord> _records = [];
+
+    protected override void OnInitialized() => _records = Ap.Store.All();
+
+    private static bool Blocked(InvoiceRecord r) => r.Status == ReviewStatus.Open && r.Result.Decision.Outcome == ApprovalOutcome.Blocked;
+
+    private static bool Approved(InvoiceRecord r) =>
+        r.Status == ReviewStatus.Approved || (r.Status == ReviewStatus.Open && r.Result.Decision.Outcome == ApprovalOutcome.AutoApproved);
+
+    private int Count(Func<InvoiceRecord, bool> filter) => _records.Count(filter);
+
+    private string Money(Func<InvoiceRecord, bool> filter) => Display.Money(_records.Where(filter).Sum(r => r.Result.Invoice.Total));
+}

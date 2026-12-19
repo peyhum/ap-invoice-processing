@@ -1,0 +1,27 @@
+{
+  "invoice": {
+    "vendorName": "Lakeshore Produce Co.",
+    "vendorTaxNumber": "812345671RT0001",
+    "invoiceNumber": "LP-10340",
+    "invoiceDate": "2026-12-10",
+    "dueDate": "2027-01-09",
+    "purchaseOrderNumber": "PO-29999",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "sku": "LP-ONI",
+        "description": "Yellow onions, 50 lb bag",
+        "quantity": 8,
+        "unitPrice": 29.75,
+        "amount": 238.00
+      }
+    ],
+    "taxes": [],
+    "subtotal": 238.00,
+    "total": 238.00,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "PO number doesn't exist: blocked"
+}

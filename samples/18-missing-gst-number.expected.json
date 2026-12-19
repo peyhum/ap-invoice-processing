@@ -1,0 +1,36 @@
+{
+  "invoice": {
+    "vendorName": "CityWaste Disposal Inc.",
+    "invoiceNumber": "CW-88140",
+    "invoiceDate": "2026-12-12",
+    "dueDate": "2027-01-11",
+    "billToLocation": "Toronto - King St",
+    "currency": "CAD",
+    "lines": [
+      {
+        "description": "Waste pickup, 6 yd bin",
+        "quantity": 8,
+        "unitPrice": 28.50,
+        "amount": 228.00
+      },
+      {
+        "description": "Recycling pickup",
+        "quantity": 4,
+        "unitPrice": 12.00,
+        "amount": 48.00
+      }
+    ],
+    "taxes": [
+      {
+        "kind": "hst",
+        "ratePercent": 13,
+        "amount": 35.88
+      }
+    ],
+    "subtotal": 276.00,
+    "total": 311.88,
+    "lowConfidenceFields": []
+  },
+  "expectedOutcome": "blocked",
+  "scenario": "Charges HST with no GST/HST number: blocked"
+}

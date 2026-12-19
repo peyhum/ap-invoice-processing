@@ -1,0 +1,54 @@
+@* The invoice list used on the overview and the invoices page. *@
+<DataTable Items="Records" Caption="Invoices" RowHref="@(r => $"invoices/{r.Id}")" RowLabel="@(r => $"Open invoice {r.Result.Invoice.InvoiceNumber}")"
+           EmptyText="No invoices match.">
+    <Header>
+        <th scope="col">Vendor</th>
+        <th scope="col">Invoice</th>
+        @if (!Compact)
+        {
+            <th scope="col" class="hidden 2xl:table-cell">Location</th>
+            <th scope="col" class="hidden md:table-cell">Date</th>
+        }
+        <th scope="col" class="text-right">Total</th>
+        <th scope="col">Status</th>
+        @if (!Compact)
+        {
+            <th scope="col" class="hidden xl:table-cell">Findings</th>
+        }
+    </Header>
+    <Row Context="r">
+        @{ var inv = r.Result.Invoice; var (label, tone, icon) = Display.Status(r); }
+        <td class="max-w-56">
+            <div class="truncate font-medium text-ink">@(r.Result.Vendor?.Name ?? inv.VendorName)</div>
+            @if (r.Result.Vendor is null)
+            {
+                <div class="text-xs text-bad">Not in vendor master</div>
+            }
+        </td>
+        <td class="whitespace-nowrap">@inv.InvoiceNumber</td>
+        @if (!Compact)
+        {
+            <td class="hidden max-w-44 truncate text-ink-3 2xl:table-cell">@(inv.BillToLocation ?? "—")</td>
+            <td class="hidden whitespace-nowrap text-ink-3 md:table-cell">@Display.Date(inv.InvoiceDate)</td>
+        }
+        <td class="whitespace-nowrap text-right tabular-nums text-ink">@Display.Money(inv.Total, inv.Currency)</td>
+        <td><Badge Text="@label" Tone="tone" Icon="@icon" /></td>
+        @if (!Compact)
+        {
+            var errors = r.Result.Findings.Count(f => f.Severity == Severity.Error);
+            var warnings = r.Result.Findings.Count(f => f.Severity == Severity.Warning);
+            <td class="hidden whitespace-nowrap text-xs xl:table-cell">
+                @if (errors > 0) { <span class="mr-2 text-bad">@Display.Plural(errors, "error")</span> }
+                @if (warnings > 0) { <span class="text-caution">@Display.Plural(warnings, "warning")</span> }
+                @if (errors + warnings == 0) { <span class="text-ink-4">None</span> }
+            </td>
+        }
+    </Row>
+</DataTable>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<InvoiceRecord> Records { get; set; } = [];
+
+    /// <summary>Fewer columns, for a card.</summary>
+    [Parameter] public bool Compact { get; set; }
+}
